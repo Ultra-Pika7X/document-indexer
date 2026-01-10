@@ -1,11 +1,24 @@
+export type SourceType =
+    | 'archive' | 'openlibrary' | 'gutenberg' | 'google'
+    | 'core' | 'semantic' | 'openalex' | 'arxiv' | 'pubmed' | 'crossref'
+    | 'doab' | 'doaj' | 'europeana' | 'hathitrust' | 'standardebooks';
+
+export type DocumentType = 'pdf' | 'epub' | 'txt' | 'html' | 'book' | 'paper' | 'article' | 'preprint' | 'thesis' | 'report';
+
+export type CategoryType = 'academic' | 'library' | 'government' | 'archive';
+
+export type AccessType = 'full' | 'preview' | 'metadata-only';
+
 export interface Document {
     id: string;
     title: string;
     author: string;
     description: string;
     coverImage?: string;
-    source: 'archive' | 'openlibrary' | 'gutenberg' | 'google' | 'libgen';
-    type: 'pdf' | 'epub' | 'txt' | 'html' | 'book' | 'paper';
+    source: SourceType;
+    type: DocumentType;
+    category: CategoryType;
+    accessType: AccessType;
     year?: string;
     language?: string;
     downloadUrl?: string;
@@ -15,6 +28,13 @@ export interface Document {
     subjects?: string[];
     isbn?: string;
     publisher?: string;
+    doi?: string;
+    citationCount?: number;
+    abstract?: string;
+    journal?: string;
+    venue?: string;
+    score?: number;
+    format?: string;
 }
 
 export interface SearchResult {
@@ -26,6 +46,7 @@ export interface SearchResult {
 export interface SearchFilters {
     sources: string[];
     types: string[];
+    categories: CategoryType[];
     language?: string;
     yearFrom?: number;
     yearTo?: number;
@@ -44,3 +65,13 @@ export interface Bookmark {
     addedAt: Date;
     notes?: string;
 }
+
+export interface SourceInfo {
+    id: SourceType;
+    name: string;
+    category: CategoryType;
+    color: string;
+    description: string;
+    documentsCount: string;
+}
+

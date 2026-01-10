@@ -134,25 +134,33 @@ body {
 }
 
 @keyframes float {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: translate(0, 0);
   }
+
   25% {
     transform: translate(-50px, 50px);
   }
+
   50% {
     transform: translate(50px, -30px);
   }
+
   75% {
     transform: translate(-30px, -50px);
   }
 }
 
 @keyframes pulse {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: translate(-50%, -50%) scale(1);
     opacity: 0.2;
   }
+
   50% {
     transform: translate(-50%, -50%) scale(1.2);
     opacity: 0.4;
@@ -355,6 +363,7 @@ body {
   0% {
     background-position: 200% 0;
   }
+
   100% {
     background-position: -200% 0;
   }
@@ -505,6 +514,7 @@ body {
     transform: translateY(100%);
     opacity: 0;
   }
+
   to {
     transform: translateY(0);
     opacity: 1;
@@ -517,11 +527,11 @@ body {
     width: 80px;
     padding: 1rem;
   }
-  
+
   .main-content {
     margin-left: 80px;
   }
-  
+
   .sidebar-text {
     display: none;
   }
@@ -531,7 +541,7 @@ body {
   .sidebar {
     display: none;
   }
-  
+
   .main-content {
     margin-left: 0;
   }
@@ -566,4 +576,287 @@ input:focus-visible,
 a:focus-visible {
   outline: 2px solid var(--accent-primary);
   outline-offset: 2px;
+}
+
+/* =====================================================
+   SOURCE FILTER STYLES
+   ===================================================== */
+
+.source-filter-container {
+  width: 100%;
+}
+
+.category-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-color);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.category-chip:hover {
+  border-color: var(--category-color, var(--accent-primary));
+  color: var(--text-primary);
+}
+
+.category-chip.active {
+  background: var(--bg-tertiary);
+  border-color: var(--category-color, var(--accent-primary));
+  color: var(--text-primary);
+}
+
+.category-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.category-count {
+  font-size: 0.75rem;
+  opacity: 0.7;
+  margin-left: 0.25rem;
+}
+
+.category-chip.all-toggle {
+  background: linear-gradient(135deg, var(--gradient-start), var(--gradient-mid));
+  border: none;
+  color: white;
+}
+
+.category-chip.all-toggle:hover {
+  transform: scale(1.05);
+}
+
+.expanded-sources {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  animation: slideDown 0.2s ease;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.active-sources-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.active-source-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.375rem 0.75rem;
+  border-radius: 8px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  background: var(--bg-tertiary);
+  color: var(--text-secondary);
+  border: 1px solid;
+}
+
+/* =====================================================
+   SOURCE BADGE COLORS (All 15 Sources)
+   ===================================================== */
+
+.source-badge.core {
+  background: rgba(59, 130, 246, 0.15);
+  color: #60a5fa;
+}
+
+.source-badge.semantic {
+  background: rgba(139, 92, 246, 0.15);
+  color: #a78bfa;
+}
+
+.source-badge.openalex {
+  background: rgba(34, 197, 94, 0.15);
+  color: #4ade80;
+}
+
+.source-badge.arxiv {
+  background: rgba(239, 68, 68, 0.15);
+  color: #f87171;
+}
+
+.source-badge.pubmed {
+  background: rgba(6, 182, 212, 0.15);
+  color: #22d3ee;
+}
+
+.source-badge.crossref {
+  background: rgba(249, 115, 22, 0.15);
+  color: #fb923c;
+}
+
+.source-badge.doab {
+  background: rgba(20, 184, 166, 0.15);
+  color: #2dd4bf;
+}
+
+.source-badge.doaj {
+  background: rgba(244, 63, 94, 0.15);
+  color: #fb7185;
+}
+
+.source-badge.europeana {
+  background: rgba(234, 179, 8, 0.15);
+  color: #facc15;
+}
+
+.source-badge.hathitrust {
+  background: rgba(99, 102, 241, 0.15);
+  color: #818cf8;
+}
+
+.source-badge.standardebooks {
+  background: rgba(168, 85, 247, 0.15);
+  color: #c084fc;
+}
+
+/* =====================================================
+   ACCESS TYPE BADGES
+   ===================================================== */
+
+.access-badge {
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.access-badge.full {
+  background: rgba(16, 185, 129, 0.9);
+  color: white;
+}
+
+.access-badge.preview {
+  background: rgba(99, 102, 241, 0.9);
+  color: white;
+}
+
+.access-badge.metadata-only {
+  background: rgba(100, 116, 139, 0.9);
+  color: white;
+}
+
+/* =====================================================
+   CITATION BADGE
+   ===================================================== */
+
+.citation-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.625rem;
+  border-radius: 6px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  background: rgba(234, 179, 8, 0.15);
+  color: #facc15;
+  border: 1px solid rgba(234, 179, 8, 0.3);
+}
+
+/* =====================================================
+   LOADING & PROGRESS STATES
+   ===================================================== */
+
+.source-loading-indicator {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  background: var(--bg-secondary);
+  border-radius: 8px;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.source-progress-bar {
+  height: 4px;
+  background: var(--bg-tertiary);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.source-progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gradient-start), var(--gradient-end));
+  transition: width 0.3s ease;
+}
+
+/* =====================================================
+   ENHANCED STATS CARDS
+   ===================================================== */
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 1rem;
+}
+
+.stats-card.mini {
+  padding: 1rem;
+}
+
+.stats-card.mini .stats-number {
+  font-size: 1.5rem;
+}
+
+/* =====================================================
+   DOCUMENT CARD ENHANCEMENTS
+   ===================================================== */
+
+.doc-card .source-badge {
+  font-size: 0.7rem;
+  padding: 0.25rem 0.5rem;
+}
+
+.doc-card .type-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+/* Line clamp utilities */
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* =====================================================
+   ROTATE UTILITY
+   ===================================================== */
+
+.rotate-180 {
+  transform: rotate(180deg);
 }

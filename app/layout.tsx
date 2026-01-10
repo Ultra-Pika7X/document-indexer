@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 
-const inter = Inter({ 
+const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
 });
@@ -19,6 +19,9 @@ export const metadata: Metadata = {
   },
 };
 
+import { DownloadProvider } from "./context/DownloadContext";
+import DownloadManager from "./components/DownloadManager";
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -27,7 +30,10 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={inter.variable}>
-        {children}
+        <DownloadProvider>
+          {children}
+          <DownloadManager />
+        </DownloadProvider>
       </body>
     </html>
   );
